@@ -11,6 +11,7 @@ import logging
 import streamlit as st
 
 from src.config import AVAILABLE_SOURCES, VERSION
+from src.eflab_calendar import last_completed_session
 from src.history import HistoryManager
 from src.i18n import t
 from src.styles import render_skeleton
@@ -94,6 +95,10 @@ def render_overview_tab(history_dir: str) -> None:
     """渲染概览 Tab 内容。"""
     st.subheader(t("overview_title"))
     st.caption(t("overview_caption"))
+    st.caption(
+        f"行情日期看到最近一根已收盘 K 线（{last_completed_session()}），不是日历上的今天。"
+        "周末和 16:10 以前不把当天算进去。"
+    )
 
     # ---- 概览卡片 row ----
     hm = HistoryManager(history_dir=history_dir)

@@ -687,11 +687,17 @@ def render_skeleton(count: int = 2) -> str:
 
 def render_sidebar_footer(version: str) -> str:
     """渲染侧边栏底部版本信息 HTML。"""
+    from src.eflab_calendar import LAB_ENTRY, SITES, last_completed_session
+
+    links = " · ".join(f'<a href="{site["url"]}">{site["name"]}</a>' for site in SITES)
+    session = last_completed_session()
     return (
         '<div class="sidebar-footer">'
         '<div class="footer-content">'
         f'<span class="footer-badge">v{version}</span>'
         "<span>AI-Powered Financial Intelligence</span>"
         "</div>"
+        f'<div class="footer-content"><a href="{LAB_ENTRY}">EF Lab</a> · {links}</div>'
+        f'<div class="footer-content">行情截止 {session}。理财站点没有公开地址。</div>'
         "</div>"
     )
